@@ -1,0 +1,39 @@
+/* Same surface, padding and neutral button as the portfolio cards. */
+.card {
+  composes: card from "./EntryCard.module.css";
+  flex-wrap: nowrap;
+  margin-top: 48px;
+}
+
+.icon {
+  display: block;
+  flex: none;
+}
+
+.body {
+  composes: body from "./EntryCard.module.css";
+}
+
+.text {
+  composes: text from "./EntryCard.module.css";
+}
+
+.title {
+  color: var(--color-on-brand);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.48px;
+}
+
+.message {
+  color: #f3f3f3;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.button {
+  composes: button from "./EntryCard.module.css";
+  display: inline-block;
+  text-decoration: none;
+}

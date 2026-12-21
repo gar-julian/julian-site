@@ -1,0 +1,17 @@
+.button {
+  height: 57px;
+  padding: 0 12px;
+  border: 1px solid var(--color-brand-button);
+  border-radius: var(--radius-md);
+  background: var(--color-brand-button);
+  color: var(--color-on-brand);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.button:hover {
+  background: var(--color-brand-button-hover);
+}

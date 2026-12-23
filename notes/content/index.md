@@ -2,6 +2,6 @@
 title: notes
 ---
 
-welcome to my digital garden — a public slice of my obsidian vault.
+hello! on this page are selections from my personal obsidian vault (taken from classes, books, videos, etc.). 
 
-drop markdown files into `notes/content/` (or point the build at your vault) and they'll show up here.
+* [[Calculus Navigation|Calculus (AP Calculus BC)]] 

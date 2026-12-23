@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "npm run notes:build",
     "dev": "next dev",
     "notes:install": "npm --prefix notes ci --include=dev --no-audit --no-fund",
     "notes:build": "cd notes && npx quartz build -o ../public/notes",

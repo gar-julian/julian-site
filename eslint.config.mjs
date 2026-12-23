@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Quartz (notes section) has its own tooling.
+    "notes/**",
+    "public/notes/**",
   ]),
 ]);
 

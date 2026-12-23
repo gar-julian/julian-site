@@ -4,6 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "notes:install": "npm --prefix notes ci --no-audit --no-fund",
+    "notes:build": "cd notes && npx quartz build -o ../public/notes",
+    "notes:dev": "cd notes && npx quartz build --serve --baseDir notes",
+    "prebuild": "npm run notes:install && npm run notes:build",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"

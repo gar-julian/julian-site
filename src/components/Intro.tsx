@@ -20,8 +20,7 @@ export function Intro() {
       <div className={styles.actions}>
         <a href="mailto:julianangelo_garcia@berkeley.edu" className={styles.button}>Email</a>
         <a href="resume.pdf" className={styles.button}>Resume</a>
-        <a className={styles.button}>Notes</a>
-        <a className={styles.button}>Library</a>
+        <a href="/notes/" className={styles.button}>Notes</a>
       </div>
     </header>
   );

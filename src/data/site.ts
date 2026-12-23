@@ -91,6 +91,7 @@ export const sections: Section[] = [
         summary:
           "B.A. Computer Science\nCollege of Computing, Data Science, and Society\nExpected Graduation May 2030",
         cardImage: { src: "/images/uc-berkeley.jpg", alt: "UC Berkeley" },
+        heroImage: { src: "/images/berkeley-campus.png", alt: "Campanile and Memorial Glade on UC Berkeley Campus"}, 
         details: [
           group("strong", p("B.A. Computer Science")),
           group("muted", p("College of Computing, Data Science, and Society")),
@@ -101,7 +102,7 @@ export const sections: Section[] = [
         id: "miramar-college",
         title: "Miramar College",
         summary: "San Diego, CA",
-        heroImage: { src: "/images/miramar.png", alt: "Miramar College" },
+        heroImage: { src: "/images/miramar-campus.png", alt: "Miramar College" },
         cardImage: { src: "/images/miramar-logo.png", alt: "Miramar College"},
         details: [
           group(

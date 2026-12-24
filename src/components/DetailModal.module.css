@@ -97,7 +97,27 @@
 }
 
 .list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
   padding-left: 25.5px;
+}
+
+ol.list {
+  list-style: decimal;
+}
+
+.list .list {
+  margin-top: 4px;
+  list-style: circle;
+}
+
+ol.list .list {
+  list-style: lower-alpha;
+}
+
+.list li::marker {
+  color: var(--color-accent);
 }
 
 .underline {

@@ -5,10 +5,13 @@
  *  With neither, they are plain text (add an `href` to make them clickable). */
 export type Inline = string | { text: string; href?: string; entryId?: string };
 
-export type Block =
-  | { kind: "p"; content: Inline[] }
-  | { kind: "list"; items: Inline[][] }
-  | { kind: "spacer" };
+/** One bullet. `sublist` nests another list under it. */
+export type ListItem = { content: Inline[]; sublist?: ListBlock };
+
+/** Bulleted list, or numbered when `ordered` is true. */
+export type ListBlock = { kind: "list"; ordered?: boolean; items: ListItem[] };
+
+export type Block = { kind: "p"; content: Inline[] } | ListBlock | { kind: "spacer" };
 
 /** strong: 17px semibold · body: 16px regular · muted: 16px grey · accent: 14px blue (dates) */
 export type Tone = "strong" | "body" | "muted" | "accent";
@@ -37,9 +40,18 @@ export type SocialLink = { platform: string; href: string; icon: string };
 
 // Helpers to keep the content below readable.
 const p = (...content: Inline[]): Block => ({ kind: "p", content });
-const list = (...items: (Inline | Inline[])[]): Block => ({
-  kind: "list",
-  items: items.map((i) => (Array.isArray(i) ? i : [i])),
+/** A list item: a string, a link object, an array of those, or `sub(...)`. */
+type ItemInput = Inline | Inline[] | ListItem;
+const toItem = (i: ItemInput): ListItem =>
+  Array.isArray(i) ? { content: i } : typeof i === "object" && "content" in i ? i : { content: [i] };
+/** Bulleted list: list("one", ["two with ", { text: "a link", href: "…" }], sub("three", list("3a"))) */
+const list = (...items: ItemInput[]): ListBlock => ({ kind: "list", items: items.map(toItem) });
+/** Numbered list, same inputs as `list`. */
+const olist = (...items: ItemInput[]): ListBlock => ({ ...list(...items), ordered: true });
+/** A list item with a nested list under it. */
+const sub = (content: Inline | Inline[], sublist: ListBlock): ListItem => ({
+  content: Array.isArray(content) ? content : [content],
+  sublist,
 });
 const gap: Block = { kind: "spacer" };
 const group = (tone: Tone, ...blocks: Block[]): DetailGroup => ({ tone, blocks });
@@ -197,8 +209,21 @@ export const sections: Section[] = [
       {
         id: "project-nextech",
         title: "Project NexTech",
+        heroImage: {"src": "/images/pnt-hero.JPG", "alt": "3.3 Intro to AI lesson being taught"}, 
+        cardImage: {"src": "/images/pnt-logo-square.png", "alt": "Project NexTech"},
         summary: "Programming Curriculum Manager, Senior Board of Directors Member",
-        details: [group("body", p("Programming Curriculum Manager, Senior Board of Directors Member"))],
+        details: [
+          group(
+            "body",
+            p("Programming Curriculum Manager, Senior Board of Directors Member"),
+            list(
+              "Architected and wrote curricula on Java, Scratch, Artificial Intelligence, and front-end web development",
+              "Created web applications to teach course content in an interactive and engaging way",
+            ),
+            gap,
+            p({ text: "Project NexTech website", href: "https://projectnextech.org/" }),
+          ),
+        ],
       },
       {
         id: "maraudertech-9573",

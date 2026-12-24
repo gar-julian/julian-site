@@ -1,4 +1,4 @@
-import type { Block, Inline } from "@/data/site";
+import type { Block, Inline, ListBlock } from "@/data/site";
 import styles from "./DetailModal.module.css";
 
 type Props = { blocks: Block[]; onNavigate: (entryId: string) => void };
@@ -25,21 +25,27 @@ function InlineText({ parts, onNavigate }: { parts: Inline[]; onNavigate: Props[
   });
 }
 
+function List({ block, onNavigate }: { block: ListBlock; onNavigate: Props["onNavigate"] }) {
+  const Tag = block.ordered ? "ol" : "ul";
+  return (
+    <Tag className={styles.list}>
+      {block.items.map((item, i) => (
+        <li key={i}>
+          <InlineText parts={item.content} onNavigate={onNavigate} />
+          {item.sublist && <List block={item.sublist} onNavigate={onNavigate} />}
+        </li>
+      ))}
+    </Tag>
+  );
+}
+
 export function RichText({ blocks, onNavigate }: Props) {
   return blocks.map((block, i) => {
     switch (block.kind) {
       case "spacer":
         return <div key={i} className={styles.spacer} aria-hidden />;
       case "list":
-        return (
-          <ul key={i} className={styles.list}>
-            {block.items.map((item, j) => (
-              <li key={j}>
-                <InlineText parts={item} onNavigate={onNavigate} />
-              </li>
-            ))}
-          </ul>
-        );
+        return <List key={i} block={block} onNavigate={onNavigate} />;
       case "p":
         return (
           <p key={i}>

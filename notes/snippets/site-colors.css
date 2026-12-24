@@ -1,0 +1,33 @@
+/* Recolors Obsidian's default theme to match the main site (src/app/globals.css). */
+.theme-dark {
+  --accent-h: 228;
+  --accent-s: 90%;
+  --accent-l: 85%;
+  --background-primary: #091540;
+  --background-primary-alt: #15225a;
+  --background-secondary: #15225a;
+  --background-secondary-alt: #1f2e6e;
+  --background-modifier-border: #3a4a8c;
+  --background-modifier-border-hover: #5061a8;
+  --code-background: #15225a;
+  --text-normal: #e8ebf5;
+  --text-muted: #b4bbd0;
+  --text-faint: #94a0c8;
+  --text-on-accent: #091540;
+}
+
+.theme-light {
+  --accent-h: 229;
+  --accent-s: 52%;
+  --accent-l: 43%;
+  --background-primary: #fafbff;
+  --background-primary-alt: #f0f2fb;
+  --background-secondary: #f0f2fb;
+  --background-secondary-alt: #e1e5f2;
+  --background-modifier-border: #cfd5ea;
+  --background-modifier-border-hover: #b4bbd0;
+  --code-background: #f0f2fb;
+  --text-normal: #091540;
+  --text-muted: #4a5375;
+  --text-faint: #666e8c;
+}

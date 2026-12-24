@@ -15,9 +15,15 @@ const inter = Inter({
   weight: ["400", "600", "700"],
 });
 
+const title = "julian garcia";
+const description = "Julian Garcia — computer science undergrad at UC Berkeley.";
+
+// The preview image comes from opengraph-image.png.
 export const metadata: Metadata = {
-  title: "julian garcia",
-  description: "Julian Garcia — computer science undergrad at UC Berkeley.",
+  title,
+  description,
+  openGraph: { title, description, siteName: title, type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

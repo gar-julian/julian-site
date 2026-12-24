@@ -7,7 +7,8 @@ export function BackToTop() {
     <button
       type="button"
       className={styles.button}
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      // Smooth or instant per `scroll-behavior` in globals.css (reduced motion).
+      onClick={() => window.scrollTo({ top: 0 })}
     >
       Back to Top
     </button>

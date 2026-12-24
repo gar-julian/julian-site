@@ -1,17 +1,17 @@
 :root {
   --color-page: #091540;
-  --color-surface: #1e1e1e;
+  --color-surface: #15225a;
+  --color-surface-raised: #1f2e6e;
+  --color-border: #3a4a8c;
   --color-text-on-page: #ffffff;
-  --color-title: #b3b3b3;
-  --color-subtle: #757575;
-  --color-placeholder: #e3e3e3;
-  --color-neutral-button: #e3e3e3;
-  --color-neutral-button-hover: #cdcdcd;
-  --color-neutral-button-border: #767676;
-  --color-brand-button: #2c2c2c;
-  --color-brand-button-hover: #1e1e1e;
-  --color-ink: #1e1e1e;
-  --color-on-brand: #f5f5f5;
+  --color-title: #f5f5f5;
+  --color-subtle: #b4bbd0;
+  --color-accent: #b4c2fb;
+  --color-accent-hover: #d0d9fd;
+  --color-ink: #091540;
+
+  /* Height of the sticky section nav, used to offset jump links. */
+  --nav-height: 52px;
 
   --font-display: var(--font-figtree), system-ui, sans-serif;
   --font-body: var(--font-inter), system-ui, sans-serif;
@@ -50,8 +50,34 @@ button {
   font: inherit;
 }
 
+/* Shared button look, pulled into components with `composes: button from global`. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  background: var(--color-accent);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.button:hover {
+  border-color: var(--color-accent-hover);
+  background: var(--color-accent-hover);
+}
+
 :focus-visible {
-  outline: 2px solid #b4c2fb;
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 

@@ -1,25 +1,22 @@
 .section {
-  margin-top: 41px;
-  scroll-margin-top: 24px;
+  margin-top: 48px;
+  scroll-margin-top: calc(var(--nav-height) + 20px);
 }
 
 .section:first-of-type {
-  margin-top: 30px;
+  margin-top: 28px;
 }
 
 .heading {
-  padding-inline: 5px;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(34px, 7vw, 48px);
-  line-height: normal;
-  text-decoration: underline;
-  text-underline-position: from-font;
+  font-size: clamp(30px, 6vw, 40px);
+  line-height: 1.2;
 }
 
 .cards {
   display: flex;
   flex-direction: column;
-  gap: 26px;
-  margin-top: 26px;
+  gap: 16px;
+  margin-top: 20px;
 }

@@ -7,7 +7,7 @@ export function Footer() {
     <footer className={styles.footer}>
       <BackToTop />
       <p className={styles.copyright}>
-        😊 ©️ {profile.name} {profile.copyrightYear}
+        😊 © {profile.name} {profile.copyrightYear}
       </p>
     </footer>
   );

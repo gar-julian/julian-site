@@ -4,7 +4,7 @@ import styles from "./Intro.module.css";
 
 export function Intro() {
   return (
-    <header className={styles.intro}>
+    <header>
       <FlipPhoto front={profile.photo} backs={flipPhotos} />
       <h1 className={styles.text}>{profile.intro}</h1>
       <ul className={styles.socials}>
@@ -19,7 +19,7 @@ export function Intro() {
       </ul>
       <div className={styles.actions}>
         <a href="mailto:julianangelo_garcia@berkeley.edu" className={styles.button}>Email</a>
-        <a href="resume.pdf" className={styles.button}>Resume</a>
+        <a href="/resume.pdf" target="_blank" rel="noreferrer" className={styles.button}>Resume</a>
         <a href="/notes/" className={styles.button}>Notes</a>
       </div>
     </header>

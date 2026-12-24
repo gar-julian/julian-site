@@ -16,29 +16,30 @@ configuration:
     fontOrigin: googleFonts
     cdnCaching: true
     typography:
-      header: Schibsted Grotesk
-      body: Source Sans Pro
+      header: Figtree
+      body: Inter
       code: IBM Plex Mono
+    # Matches the main site's palette in src/app/globals.css.
     colors:
       lightMode:
-        light: "#faf8f8"
-        lightgray: "#e5e5e5"
-        gray: "#727272"
-        darkgray: "#4e4e4e"
-        dark: "#2b2b2b"
-        secondary: "#284b63"
-        tertiary: "#587971"
-        highlight: rgba(143, 159, 169, 0.15)
+        light: "#fafbff"
+        lightgray: "#e1e5f2"
+        gray: "#666e8c"
+        darkgray: "#3a4263"
+        dark: "#091540"
+        secondary: "#3448a5"
+        tertiary: "#5a6dc8"
+        highlight: rgba(90, 109, 200, 0.12)
         textHighlight: "#fff23688"
       darkMode:
-        light: "#161618"
-        lightgray: "#393639"
-        gray: "#7f7f7f"
-        darkgray: "#d4d4d4"
-        dark: "#ebebec"
-        secondary: "#7b97aa"
-        tertiary: "#84a59d"
-        highlight: rgba(143, 159, 169, 0.15)
+        light: "#091540"
+        lightgray: "#26357a"
+        gray: "#94a0c8"
+        darkgray: "#dce1f0"
+        dark: "#ffffff"
+        secondary: "#b4c2fb"
+        tertiary: "#d0d9fd"
+        highlight: rgba(180, 194, 251, 0.12)
         textHighlight: "#b3aa0288"
   links:
     markdownLinkResolution: shortest
@@ -108,6 +109,9 @@ plugins:
     options:
       theme: default
       mode: both
+      themeFonts: false
+      snippets:
+        - ./snippets/site-colors.css
   - source: "@quartz-community/explicit-publish"
     enabled: false
   - source: "@quartz-community/unlisted-pages"
@@ -207,6 +211,8 @@ plugins:
       group: toolbar
   - source: "@quartz-community/breadcrumbs"
     enabled: true
+    options:
+      rootName: notes
     layout:
       position: beforeBody
       priority: 5

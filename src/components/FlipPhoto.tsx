@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Photo } from "@/data/site";
 import styles from "./FlipPhoto.module.css";
 
@@ -20,16 +20,45 @@ function shuffled<T>(items: readonly T[]): T[] {
   return out;
 }
 
+const HINT_SEEN_KEY = "flip-hint-seen";
+let firstVisit: boolean | undefined;
+
+/** Whether this browser has yet to see the flip hint. Fixed for the page load,
+ *  so marking it as seen doesn't cut the hint short. */
+function isFirstVisit(): boolean {
+  if (firstVisit === undefined) {
+    try {
+      firstVisit = localStorage.getItem(HINT_SEEN_KEY) === null;
+    } catch {
+      firstVisit = true; // Storage is blocked: show it.
+    }
+  }
+  return firstVisit;
+}
+
+const noSubscription = () => () => {};
+
 type Props = { front: Photo; backs: readonly Photo[] };
 
-/** Click to flip to a random back picture for 5 seconds. Back pictures are
- *  drawn from a shuffled deck, so every one is shown before any repeats. */
+/** Click to flip to a random back picture for 5 seconds, or click again to flip
+ *  back sooner. Back pictures are drawn from a shuffled deck, so every one is
+ *  shown before any repeats. */
 export function FlipPhoto({ front, backs }: Props) {
   const [flipped, setFlipped] = useState(false);
   const [back, setBack] = useState<Photo | null>(null);
   const deck = useRef<Photo[]>([]);
   const lastSrc = useRef<string | null>(null);
   const timer = useRef<number | undefined>(undefined);
+
+  const showHint = useSyncExternalStore(noSubscription, isFirstVisit, () => false);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(HINT_SEEN_KEY, "1");
+    } catch {
+      // Storage is blocked: the hint shows again next time.
+    }
+  }, []);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
@@ -52,43 +81,57 @@ export function FlipPhoto({ front, backs }: Props) {
     if (canFlip && back === null) drawNext();
   }
 
+  function flipBack() {
+    setFlipped(false);
+    // Swap in the next picture once the back is hidden again, so it can
+    // load before the next click.
+    timer.current = window.setTimeout(drawNext, FLIP_MS);
+  }
+
   function handleClick() {
-    if (!canFlip || flipped) return;
+    if (!canFlip) return;
+    window.clearTimeout(timer.current);
+    if (flipped) {
+      flipBack();
+      return;
+    }
     if (back === null) drawNext();
     setFlipped(true);
-    timer.current = window.setTimeout(() => {
-      setFlipped(false);
-      // Swap in the next picture once the back is hidden again, so it can
-      // load before the next click.
-      timer.current = window.setTimeout(drawNext, FLIP_MS);
-    }, SHOW_BACK_MS);
+    timer.current = window.setTimeout(flipBack, SHOW_BACK_MS);
   }
 
   return (
-    <div className={`${styles.photo} ${flipped ? styles.flipped : ""}`}>
-      <button
-        type="button"
-        className={styles.card}
-        onClick={handleClick}
-        onPointerEnter={prepare}
-        onFocus={prepare}
-        aria-disabled={!canFlip || flipped}
-        aria-label={flipped ? (back?.alt ?? front.alt) : `${front.alt}. Click to flip.`}
-      >
-        <span className={`${styles.face} ${styles.front}`}>
-          <Image
-            src={front.src}
-            alt=""
-            fill
-            loading="eager"
-            fetchPriority="high"
-            sizes="290px"
-          />
-        </span>
-        <span className={`${styles.face} ${styles.back}`}>
-          {back && <Image key={back.src} src={back.src} alt="" fill sizes="290px" />}
-        </span>
-      </button>
+    <div>
+      <div className={`${styles.photo} ${flipped ? styles.flipped : ""}`}>
+        <button
+          type="button"
+          className={styles.card}
+          onClick={handleClick}
+          onPointerEnter={prepare}
+          onFocus={prepare}
+          aria-disabled={!canFlip}
+          aria-label={flipped ? `${back?.alt ?? front.alt}. Click to flip back.` : `${front.alt}. Click to flip.`}
+        >
+          <span className={`${styles.face} ${styles.front}`}>
+            <Image
+              src={front.src}
+              alt=""
+              fill
+              loading="eager"
+              fetchPriority="high"
+              sizes="290px"
+            />
+          </span>
+          <span className={`${styles.face} ${styles.back}`}>
+            {back && <Image key={back.src} src={back.src} alt="" fill sizes="290px" />}
+          </span>
+        </button>
+      </div>
+      {canFlip && (
+        <p className={`${styles.hint} ${showHint ? styles.hintVisible : ""}`} aria-hidden>
+          tap to flip
+        </p>
+      )}
     </div>
   );
 }

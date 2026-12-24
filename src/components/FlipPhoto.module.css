@@ -34,6 +34,7 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
+  border-radius: var(--radius-lg);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
@@ -48,6 +49,31 @@
 
 .front img {
   object-position: 50% 36%;
+}
+
+/* Always takes up its line, so nothing shifts when it goes. */
+.hint {
+  margin-top: 10px;
+  opacity: 0;
+  color: var(--color-subtle);
+  font-family: var(--font-body);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Visible for 5 seconds, then fades out. */
+.hintVisible {
+  animation: hint-fade 800ms ease 5s both;
+}
+
+@keyframes hint-fade {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
 }
 
 /* No spinning for people who ask for less motion: crossfade instead. */

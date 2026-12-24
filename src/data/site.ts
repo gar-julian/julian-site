@@ -1,8 +1,8 @@
 // All site content lives here. Edit this file to update the page.
 
-/** A piece of inline text. Objects render underlined: as an external link when
- *  `href` is set, as a jump to another entry's details when `entryId` is set,
- *  and as plain underlined text otherwise (add an `href` to make it clickable). */
+/** A piece of inline text. Objects render as an external link when
+ *  `href` is set and as a jump to another entry's details when `entryId` is set.
+ *  With neither, they are plain text (add an `href` to make them clickable). */
 export type Inline = string | { text: string; href?: string; entryId?: string };
 
 export type Block =
@@ -20,7 +20,9 @@ export type Entry = {
   title: string;
   /** Grey text under the title on the card. Use \n for line breaks. */
   summary: string;
-  /** Square photo shown on the card. Shows a grey placeholder when unset. */
+  /** When it happened. Shown as a small accent line on the card. */
+  date?: string;
+  /** Square photo shown on the card. The card is text-only when unset. */
   cardImage?: { src: string; alt: string };
   /** Image shown at the top of the details popup. */
   heroImage?: { src: string; alt: string };
@@ -72,14 +74,140 @@ export const socialLinks: SocialLink[] = [
 
 export const underConstruction = {
   title: "under construction!",
-  body: "i’m still working on this reconstruction of my personal website. some content may be incomplete or missing. in the meantime, you can find everything on my old site here",
-  linkLabel: "here",
+  body: "some things may be missing.",
+  linkLabel: "visit my old site",
   href: "https://gar-julian.github.io",
 };
 
 export const cardButtonLabel = "Details";
 
 export const sections: Section[] = [
+  {
+    id: "projects",
+    title: "Projects",
+    label: "PROJECTS",
+    entries: [
+      {
+        id: "finn",
+        title: "Finn",
+        summary: "Web application",
+        date: "July 2026 - present",
+        details: [group("strong", p("Web application")), date("July 2026 - present")],
+      },
+      {
+        id: "read-in-a-flash",
+        title: "Read in a flash",
+        summary: "Chrome extension",
+        date: "August - December 2026",
+        heroImage: { src: "/images/read-in-a-flash.png", alt: "Read in a Flash Chrome extension" },
+        details: [
+          group(
+            "strong",
+            p("Built for UC Berkeley ", { text: "PASAE" }, " in Fall 2026."),
+            gap,
+            p("Collaborators: Julian Chapman, Emma Dominguez, Christian Del Rosario"),
+            gap,
+            p("Chrome extension"),
+            list("HTML, CSS, JS", "Manifest V3", "Git / GitHub", "Claude Code / Cursor"),
+            gap,
+            p({ text: "GitHub Repo" }, " | ", { text: "Slideshow (external presentation night)" }),
+          ),
+          date("August - December 2026"),
+        ],
+      },
+      {
+        id: "signalspotter",
+        title: "SignalSpotter",
+        summary: "Web application",
+        date: "December 2026",
+        heroImage: { src: "/images/signalspotter.png", alt: "SignalSpotter web application" },
+        details: [
+          group(
+            "strong",
+            p("Build for UC Berkeley CSUA Build Night (December 1 2026). Received 3rd place overall"),
+            gap,
+            p("Collaborators: Kelvin Huang, Sravya Sai Nallapareddy"),
+            gap,
+            p("Web application"),
+            list(
+              "Python for backend",
+              "Supabase for database",
+              "TypeScript, React, Next.js for frontend",
+            ),
+            gap,
+            p({ text: "GitHub Repo" }),
+          ),
+          date("December 2026"),
+        ],
+      },
+      {
+        id: "debate-bot",
+        title: "Debate Bot",
+        summary: "Discord bot",
+        date: "August 2025",
+        details: [group("strong", p("Discord bot")), date("August 2025")],
+      },
+      {
+        id: "greenspotter",
+        title: "GreenSpotter",
+        summary: "Web application, machine learning model",
+        date: "May 2024",
+        details: [
+          group(
+            "strong",
+            p("Built for UC San Diego TritonHacks 2024. Received honorable mention."),
+            gap,
+            p("Collaborators: Jayden Bui, Kaden Ly, Andy Ly"),
+            gap,
+            p("Web application, machine learning model"),
+            gap,
+            p({ text: "GitHub Repo" }, " | ", { text: "Slideshow" }),
+          ),
+          date("May 2024"),
+        ],
+      },
+      {
+        id: "wellness-wednesday",
+        title: "Wellness Wednesday",
+        summary: "iOS Application",
+        date: "May - August 2023",
+        details: [group("strong", p("iOS Application")), date("May - August 2023")],
+      },
+      {
+        id: "galaxy-galleons",
+        title: "Galaxy Galleons",
+        summary: "Web application",
+        date: "May 2023",
+        details: [group("strong", p("Web application")), date("May 2023")],
+      },
+      {
+        id: "getitdone",
+        title: "GetItDone",
+        summary: "Web application, Chrome extension",
+        date: "December 2022 - April 2023",
+        details: [group("strong", p("Web application, Chrome extension")), date("December 2022 - April 2023")],
+      },
+    ],
+  },
+  {
+    id: "experience",
+    title: "Experience",
+    label: "EXPERIENCE",
+    entries: [
+      {
+        id: "project-nextech",
+        title: "Project NexTech",
+        summary: "Programming Curriculum Manager, Senior Board of Directors Member",
+        details: [group("body", p("Programming Curriculum Manager, Senior Board of Directors Member"))],
+      },
+      {
+        id: "maraudertech-9573",
+        title: "MarauderTech 9573",
+        summary: "President, Strategy Coach, Programming Contributor",
+        details: [group("body", p("President, Strategy Coach, Programming Contributor"))],
+      },
+    ],
+  },
   {
     id: "education",
     title: "Education",
@@ -89,7 +217,8 @@ export const sections: Section[] = [
         id: "uc-berkeley",
         title: "UC Berkeley",
         summary:
-          "B.A. Computer Science\nCollege of Computing, Data Science, and Society\nExpected Graduation May 2030",
+          "B.A. Computer Science\nCollege of Computing, Data Science, and Society",
+        date: "Expected Graduation May 2030",
         cardImage: { src: "/images/uc-berkeley.jpg", alt: "UC Berkeley" },
         heroImage: { src: "/images/berkeley-campus.png", alt: "Campanile and Memorial Glade on UC Berkeley Campus"}, 
         details: [
@@ -157,124 +286,6 @@ export const sections: Section[] = [
     ],
   },
   {
-    id: "experience",
-    title: "Experience",
-    label: "EXPERIENCE",
-    entries: [
-      {
-        id: "project-nextech",
-        title: "Project NexTech",
-        summary: "Programming Curriculum Manager, Senior Board of Directors Member",
-        details: [group("body", p("Programming Curriculum Manager, Senior Board of Directors Member"))],
-      },
-      {
-        id: "maraudertech-9573",
-        title: "MarauderTech 9573",
-        summary: "President, Strategy Coach, Programming Contributor",
-        details: [group("body", p("President, Strategy Coach, Programming Contributor"))],
-      },
-    ],
-  },
-  {
-    id: "projects",
-    title: "Projects",
-    label: "PROJECTS",
-    entries: [
-      {
-        id: "finn",
-        title: "Finn",
-        summary: "Web application\n\nJuly 2026 - present",
-        details: [group("strong", p("Web application")), date("July 2026 - present")],
-      },
-      {
-        id: "read-in-a-flash",
-        title: "Read in a flash",
-        summary: "Chrome extension\n\nAugust - December 2026",
-        heroImage: { src: "/images/read-in-a-flash.png", alt: "Read in a Flash Chrome extension" },
-        details: [
-          group(
-            "strong",
-            p("Built for UC Berkeley ", { text: "PASAE" }, " in Fall 2026."),
-            gap,
-            p("Collaborators: Julian Chapman, Emma Dominguez, Christian Del Rosario"),
-            gap,
-            p("Chrome extension"),
-            list("HTML, CSS, JS", "Manifest V3", "Git / GitHub", "Claude Code / Cursor"),
-            gap,
-            p({ text: "GitHub Repo" }, " | ", { text: "Slideshow (external presentation night)" }),
-          ),
-          date("August - December 2026"),
-        ],
-      },
-      {
-        id: "signalspotter",
-        title: "SignalSpotter",
-        summary: "Web application\n\nDecember 2026",
-        heroImage: { src: "/images/signalspotter.png", alt: "SignalSpotter web application" },
-        details: [
-          group(
-            "strong",
-            p("Build for UC Berkeley CSUA Build Night (December 1 2026). Received 3rd place overall"),
-            gap,
-            p("Collaborators: Kelvin Huang, Sravya Sai Nallapareddy"),
-            gap,
-            p("Web application"),
-            list(
-              "Python for backend",
-              "Supabase for database",
-              "TypeScript, React, Next.js for frontend",
-            ),
-            gap,
-            p({ text: "GitHub Repo" }),
-          ),
-          date("December 2026"),
-        ],
-      },
-      {
-        id: "debate-bot",
-        title: "Debate Bot",
-        summary: "Discord bot\n\nAugust 2025",
-        details: [group("strong", p("Discord bot")), date("August 2025")],
-      },
-      {
-        id: "greenspotter",
-        title: "GreenSpotter",
-        summary: "Web application, machine learning model\n\nMay 2024",
-        details: [
-          group(
-            "strong",
-            p("Built for UC San Diego TritonHacks 2024. Received honorable mention."),
-            gap,
-            p("Collaborators: Jayden Bui, Kaden Ly, Andy Ly"),
-            gap,
-            p("Web application, machine learning model"),
-            gap,
-            p({ text: "GitHub Repo" }, " | ", { text: "Slideshow" }),
-          ),
-          date("May 2024"),
-        ],
-      },
-      {
-        id: "wellness-wednesday",
-        title: "Wellness Wednesday",
-        summary: "iOS Application\n\nMay - August 2023",
-        details: [group("strong", p("iOS Application")), date("May - August 2023")],
-      },
-      {
-        id: "galaxy-galleons",
-        title: "Galaxy Galleons",
-        summary: "Web application\n\nMay 2023",
-        details: [group("strong", p("Web application")), date("May 2023")],
-      },
-      {
-        id: "getitdone",
-        title: "GetItDone",
-        summary: "Web application, Chrome extension\n\nDecember 2022 - April 2023",
-        details: [group("strong", p("Web application, Chrome extension")), date("December 2022 - April 2023")],
-      },
-    ],
-  },
-  {
     id: "miscellaneous",
     title: "Miscellaneous",
     label: "MISCELLANEOUS",
@@ -282,14 +293,16 @@ export const sections: Section[] = [
       {
         id: "mmhs-speech-and-debate",
         title: "MMHS Speech and Debate",
-        summary: "Parliamentary Debate & Lincoln Douglass\n\nApril 2023 - May 2026",
+        summary: "Parliamentary Debate & Lincoln Douglass",
+        date: "April 2023 - May 2026",
         details: [group("body", p("Parliamentary Debate & Lincoln Douglass")), date("April 2023 - May 2026")],
       },
       {
         id: "suhsd-magkaisa-conference",
         title: "SUHSD Magkaisa Conference",
         summary:
-          "Moderated “All in the Family: Pinsans and their Non-Traditional Careers” panel\n\nOctober 2023",
+          "Moderated “All in the Family: Pinsans and their Non-Traditional Careers” panel",
+        date: "October 2023",
         details: [
           group(
             "body",
@@ -315,7 +328,8 @@ export const sections: Section[] = [
       {
         id: "mmhs-science-olympiad",
         title: "MMHS Science Olympiad",
-        summary: "Robot Tour\n\nSeptember 2023 - April 2024",
+        summary: "Robot Tour",
+        date: "September 2023 - April 2024",
         details: [group("body", p("Robot Tour")), date("September 2023 - April 2024")],
       },
     ],
@@ -325,3 +339,18 @@ export const sections: Section[] = [
 export const entriesById: Record<string, { entry: Entry; section: Section }> = Object.fromEntries(
   sections.flatMap((section) => section.entries.map((entry) => [entry.id, { entry, section }])),
 );
+
+const inlineText = (parts: Inline[]) =>
+  parts.map((part) => (typeof part === "string" ? part : part.text)).join("");
+
+/** Whether the details popup adds anything beyond what the card already shows. */
+export function hasDetails(entry: Entry): boolean {
+  if (entry.heroImage) return true;
+  const onCard = [entry.title, entry.summary, entry.date].join("\n");
+  return entry.details.some((group) =>
+    group.blocks.some(
+      (block) =>
+        block.kind === "list" || (block.kind === "p" && !onCard.includes(inlineText(block.content))),
+    ),
+  );
+}

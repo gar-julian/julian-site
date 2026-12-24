@@ -21,11 +21,7 @@ function InlineText({ parts, onNavigate }: { parts: Inline[]; onNavigate: Props[
         </a>
       );
     }
-    return (
-      <span key={i} className={styles.underline}>
-        {part.text}
-      </span>
-    );
+    return part.text;
   });
 }
 

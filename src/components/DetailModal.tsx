@@ -16,6 +16,7 @@ type Props = {
 export function DetailModal({ entry, label, onClose, onNavigate }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -23,7 +24,13 @@ export function DetailModal({ entry, label, onClose, onNavigate }: Props) {
     if (entry && !dialog.open) dialog.showModal();
     if (!entry && dialog.open) dialog.close();
     panelRef.current?.scrollTo({ top: 0 });
+    // Following a link to another entry removes the focused link.
+    closeRef.current?.focus();
   }, [entry]);
+
+  // Every way of closing goes through the dialog's own `close` event, so
+  // `onClose` runs exactly once.
+  const closeDialog = () => dialogRef.current?.close();
 
   return (
     <dialog
@@ -32,11 +39,24 @@ export function DetailModal({ entry, label, onClose, onNavigate }: Props) {
       aria-labelledby="detail-title"
       onClose={onClose}
       onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        if (e.target === e.currentTarget) closeDialog();
       }}
     >
       {entry ? (
         <div ref={panelRef} className={styles.panel}>
+          {/* Before the heading so it is the first thing focused, and stays put. */}
+          <button
+            ref={closeRef}
+            type="button"
+            className={styles.close}
+            onClick={closeDialog}
+            aria-label="Close"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden>
+              <path d="M2 2l12 12M14 2L2 14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+          </button>
+
           <div className={styles.heading}>
             <p className={styles.label}>{label}</p>
             <h2 id="detail-title" className={styles.title}>
@@ -44,16 +64,11 @@ export function DetailModal({ entry, label, onClose, onNavigate }: Props) {
             </h2>
           </div>
 
-          <div className={styles.hero}>
-            {entry.heroImage ? (
+          {entry.heroImage && (
+            <div className={styles.hero}>
               <Image src={entry.heroImage.src} alt={entry.heroImage.alt} fill sizes="430px" />
-            ) : (
-              <div className={styles.heroPlaceholder} aria-hidden>
-                <span className={styles.heroPlaceholderTitle}>HERO PHOTO</span>
-                <span className={styles.heroPlaceholderHint}>16:9 landscape</span>
-              </div>
-            )}
-          </div>
+            </div>
+          )}
 
           <div className={styles.about}>
             {entry.details.map((group, i) => (
@@ -61,14 +76,6 @@ export function DetailModal({ entry, label, onClose, onNavigate }: Props) {
                 <RichText blocks={group.blocks} onNavigate={onNavigate} />
               </div>
             ))}
-          </div>
-
-          <hr className={styles.divider} />
-
-          <div className={styles.footer}>
-            <button type="button" className={styles.close} onClick={onClose} autoFocus>
-              Close
-            </button>
           </div>
         </div>
       ) : null}

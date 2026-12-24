@@ -1,75 +1,54 @@
 .card {
   display: flex;
-  flex-wrap: wrap;
   align-items: flex-start;
-  gap: 24px;
-  padding: 24px;
-  border-radius: var(--radius-md);
+  gap: 20px;
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
   background: var(--color-surface);
   font-family: var(--font-body);
 }
 
 .image {
-  flex: none;
-  width: 160px;
-  height: 160px;
-  background: var(--color-placeholder);
-}
-
-.image img {
   display: block;
-  width: 100%;
-  height: 100%;
+  flex: none;
+  width: 96px;
+  height: 96px;
+  border-radius: var(--radius-md);
   object-fit: cover;
-}
-
-.placeholder {
-  opacity: 0.2;
 }
 
 .body {
   display: flex;
-  flex: 1 0 0;
+  flex: 1;
   flex-direction: column;
-  gap: 16px;
-  min-width: 160px;
-}
-
-.text {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
 }
 
 .title {
   color: var(--color-title);
   font-weight: 600;
-  font-size: 24px;
-  line-height: 1.2;
-  letter-spacing: -0.48px;
+  font-size: 20px;
+  line-height: 1.25;
+  letter-spacing: -0.3px;
 }
 
 .summary {
   color: var(--color-subtle);
-  font-weight: 700;
   font-size: 16px;
-  line-height: 1.4;
+  line-height: 1.45;
   white-space: pre-line;
 }
 
-.button {
-  padding: 12px;
-  border: 1px solid var(--color-neutral-button-border);
-  border-radius: var(--radius-md);
-  background: var(--color-neutral-button);
-  color: var(--color-ink);
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1;
-  cursor: pointer;
-  transition: background-color 0.15s ease;
+.date {
+  color: var(--color-accent);
+  font-size: 14px;
+  line-height: 1.4;
 }
 
-.button:hover {
-  background: var(--color-neutral-button-hover);
+.button {
+  composes: button from global;
+  margin-top: 8px;
 }

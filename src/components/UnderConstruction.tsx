@@ -4,22 +4,15 @@ import styles from "./UnderConstruction.module.css";
 export function UnderConstruction() {
   const { title, body, linkLabel, href } = underConstruction;
   return (
-    <aside className={styles.card} aria-labelledby="under-construction-title">
+    <aside className={styles.banner} aria-label="Site status">
       {/* eslint-disable-next-line @next/next/no-img-element -- static SVG icon */}
-      <img className={styles.icon} src="/icons/info.svg" alt="" width={32} height={32} />
-      <div className={styles.body}>
-        <div className={styles.text}>
-          <h2 id="under-construction-title" className={styles.title}>
-            {title}
-          </h2>
-          <p className={styles.message}>{body}</p>
-        </div>
-        <div>
-          <a className={styles.button} href={href} target="_blank" rel="noreferrer">
-            {linkLabel}
-          </a>
-        </div>
-      </div>
+      <img src="/icons/info.svg" alt="" width={20} height={20} />
+      <p>
+        <strong>{title}</strong> {body}{" "}
+        <a href={href} target="_blank" rel="noreferrer">
+          {linkLabel}
+        </a>
+      </p>
     </aside>
   );
 }
